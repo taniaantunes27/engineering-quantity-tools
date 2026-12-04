@@ -1,19 +1,30 @@
 # Engineering Quantity Tools
 
-A private, experimental project exploring digital and AI-assisted tools for engineering document analysis and quantity takeoff.
+An independent open-source experiment for engineering quantity take-off from DXF drawings.
 
-## Purpose
+## Version 0.1.0
 
-The project explores ways to support the review of technical documentation and drawings, organize measurement workflows, and improve consistency and traceability in quantity estimation.
+A Python command-line utility summarises model-space entities by layer and type. It measures lines, arcs, circles and lightweight polylines (including bulge arcs), calculates circle and closed-polyline areas, and counts top-level block references. Results are exported to CSV in metres and square metres.
 
-## Status
+## Quick start
 
-Early development. This repository currently contains only a high-level overview. Implementation details and organization-specific materials are intentionally kept outside this repository.
+Requires Python 3.10 or later.
 
-## Data protection
+```sh
+python -m pip install .
+python examples/make_demo.py
+eqt demo.dxf --output report.csv
+python -m unittest discover -s tests -v
+```
 
-Do not commit confidential or personal information, customer or project documents, commercial data, prices, supplier details, internal procedures, proprietary prompts, credentials, or company assets.
+If the drawing units are unknown, use an explicit override, for example `--units mm`. Existing output files are not overwritten.
 
-## Contributions
+## Limitations
 
-External contributions are not being requested at this stage.
+This is a prototype, not a certified quantity take-off system. Only model space is read. Blocks are counted as top-level INSERT records, without expansion of arrays or nested blocks. Other entities are counted but not measured. Closed polyline area is algebraic; self-intersections, overlaps, duplicates, XREFs, engineering allowances and drawing scale are not independently validated. The software does not read DWG or PDF. Verify units and results before professional use. Treat CSV files from untrusted drawings as untrusted input; text fields may contain spreadsheet formulas.
+
+## Project scope
+
+This repository contains independent, generic code and synthetic examples only. Do not upload client documents, proprietary code, internal business rules, commercial data or credentials. Public adoption and external contributions have not yet been established.
+
+Licensed under MIT.
