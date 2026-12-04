@@ -1,0 +1,32 @@
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Private documents and datasets
+data/
+datasets/
+private/
+confidential/
+*.xlsx
+*.xls
+*.xlsm
+*.pdf
+*.docx
+*.dwg
+*.dxf
+*.zip
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE settings
+.vscode/
+.idea/
